@@ -6,7 +6,7 @@ services:
     container_name: todo_mysql
     environment:
       MYSQL_ROOT_PASSWORD: 1234
-      MYSQL_DATABASE: data
+      MYSQL_DATABASE: todolist
     ports:
       - "3306:3306"
     volumes:
@@ -22,11 +22,11 @@ services:
       dockerfile: Dockerfile
     container_name: todo_backend
     environment:
-      DB_HOST: localhost
+      DB_HOST: mysql
       DB_PORT: 3306
       DB_ROOT_USER: root
       DB_ROOT_PASSWORD: 1234
-      DB_NAME: data
+      DB_NAME: todolist
       PORT: 5000
     ports:
       - "5000:5000"
